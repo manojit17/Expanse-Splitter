@@ -7,24 +7,23 @@ export function calculateBalances(people, expenses, payments) {
   })
 
   expenses.forEach((exp) => {
-    // the person who paid gets credit for the full amount
+    
     rows[exp.paidBy].paid += exp.amount
 
-    // everyone in the split owes an equal part
+    
     const part = exp.amount / exp.splitAmong.length
     exp.splitAmong.forEach((name) => {
       rows[name].share += part
     })
   })
 
-  // a settlement moves money from one person to another
+ 
   payments.forEach((p) => {
     rows[p.from].settled += p.amount
     rows[p.to].settled -= p.amount
   })
 
-  // net > 0  -> this person should receive money
-  // net < 0  -> this person should pay money
+ 
   people.forEach((name) => {
     const r = rows[name]
     r.net = r.paid - r.share + r.settled
@@ -32,9 +31,6 @@ export function calculateBalances(people, expenses, payments) {
 
   return Object.values(rows)
 }
-
-
-// People who owe money are matched with people who are owed money.
 export function simplifyDebts(balances) {
   const debtors = balances
     .filter((b) => b.net < -0.01)

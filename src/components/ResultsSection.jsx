@@ -2,7 +2,7 @@ import { calculateBalances, simplifyDebts, money } from '../utils/splitLogic.js'
 import SettleRow from './SettleRow.jsx'
 
 // Step 3: show the results
-function ResultsSection({ people, expenses, payments, onSettle }) {
+function ResultsSection({ people, expenses, payments, groupName, onSettle }) {
   if (expenses.length === 0) {
     return (
       <section className="card">
@@ -19,6 +19,7 @@ function ResultsSection({ people, expenses, payments, onSettle }) {
   return (
     <section className="card">
       <h2>Step 3: Results</h2>
+      {groupName && <p className="group-title">📍 {groupName}</p>}
 
       {/* summary numbers */}
       <div className="grid three">
